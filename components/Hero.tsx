@@ -5,6 +5,7 @@ import { HERO_CHIPS, SPEED_OPTIONS } from "@/lib/data";
 import { SITE } from "@/lib/site";
 import {
   buildWhatsAppUrl,
+  formatUkPostcode,
   isValidUkPostcode,
   POSTCODE_ERROR_MESSAGE,
 } from "@/lib/whatsapp";
@@ -71,16 +72,28 @@ export function Hero() {
           </div>
         </div>
 
-        <div
+        <form
           id="heroQuote"
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSubmit();
+          }}
           className="hero-rise-2 border border-[var(--ink)] bg-[var(--card)] p-[22px] text-[var(--ink)] shadow-[6px_6px_0_var(--red)]"
         >
           <h3 className="mb-3.5 text-[26px]">Get your courier quote</h3>
           <div
-            className="mb-3 grid grid-cols-3 border border-[var(--ink)]"
+            className="relative mb-3 grid grid-cols-3 border border-[var(--ink)]"
             role="group"
             aria-label="Speed"
           >
+            <span
+              aria-hidden="true"
+              style={{
+                transform: `translateX(${SPEED_OPTIONS.indexOf(speed) * 100}%)`,
+              }}
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-[var(--ink)] transition-transform duration-200 ease-out"
+            />
             {SPEED_OPTIONS.map((option) => {
               const pressed = speed === option;
               return (
@@ -89,10 +102,10 @@ export function Hero() {
                   type="button"
                   aria-pressed={pressed}
                   onClick={() => setSpeed(option)}
-                  className={`cursor-pointer border-0 p-2.5 font-[family-name:var(--body)] text-[14px] font-semibold transition-colors ${
+                  className={`relative z-10 cursor-pointer border-0 bg-transparent p-2.5 font-[family-name:var(--body)] text-[14px] font-semibold transition-colors duration-200 ${
                     pressed
-                      ? "bg-[var(--ink)] text-[var(--card)]"
-                      : "bg-transparent text-[var(--ink)] hover:bg-[var(--ink)]/10"
+                      ? "text-[var(--card)]"
+                      : "text-[var(--ink)] hover:bg-[var(--ink)]/10"
                   }`}
                 >
                   {option}
@@ -108,9 +121,10 @@ export function Hero() {
               type="text"
               value={from}
               onChange={(e) => handleFromChange(e.target.value)}
+              onBlur={() => from && setFrom(formatUkPostcode(from))}
               placeholder="Collect from (postcode)"
               autoComplete="postal-code"
-              className={`w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] ${
+              className={`w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] ${
                 fromBad ? "bad" : ""
               }`}
             />
@@ -123,8 +137,9 @@ export function Hero() {
               type="text"
               value={to}
               onChange={(e) => handleToChange(e.target.value)}
+              onBlur={() => to && setTo(formatUkPostcode(to))}
               placeholder="Deliver to (postcode)"
-              className={`w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] ${
+              className={`w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] ${
                 toBad ? "bad" : ""
               }`}
             />
@@ -140,8 +155,7 @@ export function Hero() {
 
           <button
             id="hGo"
-            type="button"
-            onClick={handleSubmit}
+            type="submit"
             className="w-full cursor-pointer border-0 bg-[var(--red)] p-3.5 font-[family-name:var(--body)] text-[15px] font-bold text-white transition-colors hover:bg-[#c40500]"
           >
             Get quote on WhatsApp
@@ -167,7 +181,7 @@ export function Hero() {
               WhatsApp
             </a>
           </div>
-        </div>
+        </form>
       </div>
     </div>
   );

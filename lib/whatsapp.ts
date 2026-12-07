@@ -10,6 +10,14 @@ export function isValidUkPostcode(value: string): boolean {
   return UK_POSTCODE_REGEX.test(value.trim());
 }
 
+export function formatUkPostcode(value: string): string {
+  const compact = value.trim().toUpperCase().replace(/\s+/g, "");
+  if (compact.length >= 5 && UK_POSTCODE_REGEX.test(compact)) {
+    return `${compact.slice(0, -3)} ${compact.slice(-3)}`;
+  }
+  return value.trim().toUpperCase();
+}
+
 export function buildWhatsAppUrl(
   from: string,
   to: string,
@@ -17,8 +25,8 @@ export function buildWhatsAppUrl(
   load?: string,
   notes?: string,
 ): string {
-  const fromFormatted = from.trim().toUpperCase() || "-";
-  const toFormatted = to.trim().toUpperCase() || "-";
+  const fromFormatted = formatUkPostcode(from) || "-";
+  const toFormatted = formatUkPostcode(to) || "-";
   const trimmedNotes = notes?.trim();
 
   const detailLines = [

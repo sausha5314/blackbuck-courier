@@ -22,7 +22,10 @@ export function StatsBand() {
               }`}
             >
               <CubeIcon className="mb-3 h-8 w-8 text-[var(--red)]" />
-              <strong className="block font-[family-name:var(--head)] text-[clamp(28px,3.2vw,40px)] leading-none font-extrabold text-[var(--ink)]">
+              <strong
+                data-stat-value={stat.value}
+                className="block font-[family-name:var(--head)] text-[clamp(28px,3.2vw,40px)] leading-none font-extrabold text-[var(--ink)]"
+              >
                 {stat.value}
               </strong>
               <small className="mt-1.5 block text-[13px] text-[var(--muted)]">

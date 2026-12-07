@@ -40,37 +40,78 @@ export function ParcelIllustration() {
           <path d="M14 2 26 9 14 16 2 9z" fill="#fff" opacity=".28" />
         </g>
 
-        {/* Courier van / truck in centre-right */}
+        {/* Courier van / truck animated on scroll */}
         <g transform="translate(470, 20)">
-          {/* Cargo box */}
-          <rect
-            x="0"
-            y="14"
-            width="108"
-            height="54"
-            fill="var(--dark)"
-          />
-          <rect x="0" y="14" width="108" height="4" fill="var(--red)" />
-          {/* Isometric mark on van side */}
-          <path d="M26 28 38 35v13L26 55 14 48V35z" fill="var(--red)" />
-          <path d="M26 28 38 35 26 42 14 35z" fill="#fff" opacity=".28" />
+          <g data-truck>
+            {/* Speed lines trailing behind */}
+            <g data-speed-lines opacity="0.75">
+              <line
+                x1="-34"
+                y1="34"
+                x2="-8"
+                y2="34"
+                stroke="var(--red)"
+                strokeWidth="2.5"
+                strokeLinecap="square"
+              />
+              <line
+                x1="-46"
+                y1="44"
+                x2="-10"
+                y2="44"
+                stroke="var(--ink)"
+                strokeOpacity="0.35"
+                strokeWidth="2"
+                strokeLinecap="square"
+              />
+              <line
+                x1="-26"
+                y1="54"
+                x2="-8"
+                y2="54"
+                stroke="var(--red)"
+                strokeWidth="2"
+                strokeLinecap="square"
+              />
+            </g>
 
-          {/* Cab */}
-          <path
-            d="M110 28h28l18 18v22h-46V28z"
-            fill="var(--dark2)"
-          />
-          {/* Cab window */}
-          <path d="M116 33h19l12 12h-31V33z" fill="#d6d8d6" />
-          {/* Headlight & bumper accent */}
-          <rect x="150" y="54" width="6" height="6" fill="var(--red)" />
-          <rect x="0" y="66" width="156" height="4" fill="var(--dark)" />
+            <g data-truck-body>
+              {/* Cargo box */}
+              <rect x="0" y="14" width="108" height="54" fill="var(--dark)" />
+              <rect x="0" y="14" width="108" height="4" fill="var(--red)" />
+              {/* Isometric mark on van side */}
+              <path d="M26 28 38 35v13L26 55 14 48V35z" fill="var(--red)" />
+              <path d="M26 28 38 35 26 42 14 35z" fill="#fff" opacity=".28" />
 
-          {/* Wheels */}
-          <circle cx="32" cy="74" r="11" fill="var(--dark)" />
-          <circle cx="32" cy="74" r="5" fill="#d6d8d6" />
-          <circle cx="128" cy="74" r="11" fill="var(--dark)" />
-          <circle cx="128" cy="74" r="5" fill="#d6d8d6" />
+              {/* Cab */}
+              <path d="M110 28h28l18 18v22h-46V28z" fill="var(--dark2)" />
+              {/* Cab window */}
+              <path d="M116 33h19l12 12h-31V33z" fill="#d6d8d6" />
+              {/* Headlight & bumper accent */}
+              <rect x="150" y="54" width="6" height="6" fill="var(--red)" />
+              <rect x="0" y="66" width="156" height="4" fill="var(--dark)" />
+            </g>
+
+            {/* Rear wheel */}
+            <g transform="translate(32, 74)">
+              <g data-wheel-spoke>
+                <circle cx="0" cy="0" r="11" fill="var(--dark)" />
+                <circle cx="0" cy="0" r="5" fill="#d6d8d6" />
+                <line x1="-8" y1="0" x2="8" y2="0" stroke="var(--dark2)" strokeWidth="1.5" />
+                <line x1="0" y1="-8" x2="0" y2="8" stroke="var(--dark2)" strokeWidth="1.5" />
+              </g>
+            </g>
+
+            {/* Front wheel */}
+            <g transform="translate(128, 74)">
+              <g data-wheel-spoke>
+                <circle cx="0" cy="0" r="11" fill="var(--dark)" />
+                <circle cx="0" cy="0" r="5" fill="#d6d8d6" />
+                <line x1="-8" y1="0" x2="8" y2="0" stroke="var(--dark2)" strokeWidth="1.5" />
+                <line x1="0" y1="-8" x2="0" y2="8" stroke="var(--dark2)" strokeWidth="1.5" />
+              </g>
+            </g>
+          </g>
         </g>
 
         {/* Right parcels: dark + red */}

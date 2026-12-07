@@ -1,6 +1,6 @@
 import { SERVICES, type ServiceIconColor } from "@/lib/data";
-import { CubeIcon } from "./CubeIcon";
 import { ParcelIllustration } from "./ParcelIllustration";
+import { ServiceIcon } from "./ServiceIcons";
 
 const ICON_COLOR_CLASS: Record<ServiceIconColor, string> = {
   red: "text-[var(--red)]",
@@ -30,13 +30,14 @@ export function Services() {
               <div
                 key={service.title}
                 data-animate="service"
-                className={`min-h-[210px] border-t-[3px] px-6 pt-[26px] pb-[30px] shadow-[0_1px_0_var(--grid)] transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-[3px] hover:shadow-[0_8px_18px_rgba(0,0,0,.12)] ${
+                className={`min-h-[210px] border-t-[3px] px-6 pt-[26px] pb-[30px] shadow-[0_1px_0_var(--grid)] transition-[transform,box-shadow,border-color] duration-150 ease-out hover:-translate-y-[3px] hover:shadow-[0_8px_18px_rgba(0,0,0,.12)] ${
                   isDark
-                    ? "border-[var(--dark)] bg-[var(--dark)] text-[var(--on-dark)]"
+                    ? "border-[var(--dark)] bg-[var(--dark)] text-[var(--on-dark)] hover:border-t-[var(--red)]"
                     : "border-[var(--red)] bg-[var(--card)]"
                 }`}
               >
-                <CubeIcon
+                <ServiceIcon
+                  title={service.title}
                   className={`mb-[22px] h-11 w-11 ${ICON_COLOR_CLASS[service.iconColor]}`}
                 />
                 <h3 className="mb-2 text-[26px]">{service.title}</h3>

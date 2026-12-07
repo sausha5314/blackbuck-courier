@@ -17,11 +17,12 @@ export function HowItWorks() {
 
         <div className="grid grid-cols-3 gap-7 max-[820px]:grid-cols-1">
           {STEPS.map((step) => (
-            <div
-              key={step.badge}
-              data-animate="step"
-              className="border-t-[3px] border-[var(--red)] pt-4"
-            >
+            <div key={step.badge} data-animate="step">
+              <span
+                data-step-line
+                aria-hidden="true"
+                className="mb-4 block h-[3px] w-full origin-left bg-[var(--red)]"
+              />
               <b className="mb-3.5 inline-block bg-[var(--red)] px-[9px] py-[3px] font-[family-name:var(--head)] text-[14px] font-bold tracking-[0.5px]">
                 {step.badge}
               </b>

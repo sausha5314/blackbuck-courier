@@ -5,6 +5,7 @@ import { LOAD_OPTIONS, SPEED_OPTIONS, type SpeedOption } from "@/lib/data";
 import { SITE } from "@/lib/site";
 import {
   buildWhatsAppUrl,
+  formatUkPostcode,
   isValidUkPostcode,
   POSTCODE_ERROR_MESSAGE,
 } from "@/lib/whatsapp";
@@ -20,6 +21,7 @@ export function QuoteSection() {
   const [fromBad, setFromBad] = useState(false);
   const [toBad, setToBad] = useState(false);
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
 
   function handleFromChange(value: string) {
     setFrom(value);
@@ -49,6 +51,16 @@ export function QuoteSection() {
     window.open(url, "_blank", "noopener");
   }
 
+  async function handleCopyPhone() {
+    try {
+      await navigator.clipboard.writeText(SITE.phoneDisplay);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  }
+
   return (
     <section id="quote" className="grid-paper py-[72px]">
       <div className="mx-auto grid max-w-[1120px] grid-cols-2 items-center gap-14 px-6 max-[820px]:grid-cols-1">
@@ -61,10 +73,17 @@ export function QuoteSection() {
             <p className="mt-0 mb-[34px] max-w-[430px] text-[var(--muted)]">
               Enter your details and we’ll reply on WhatsApp with a price and
               pickup time. Prefer to talk? Call{" "}
-              <a className="font-semibold" href={SITE.phoneHref}>
+              <a className="font-semibold hover:underline" href={SITE.phoneHref}>
                 {SITE.phoneDisplay}
               </a>
-              .
+              .{" "}
+              <button
+                type="button"
+                onClick={handleCopyPhone}
+                className="ml-1 inline cursor-pointer border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[12px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+              >
+                {copied ? "Copied!" : "Copy"}
+              </button>
             </p>
           </div>
           <div data-animate="quote-cube" className="inline-block">
@@ -72,7 +91,14 @@ export function QuoteSection() {
           </div>
         </div>
 
-        <div className="border border-[var(--ink)] bg-[var(--card)] p-[22px] text-[var(--ink)] shadow-[6px_6px_0_var(--red)]">
+        <form
+          noValidate
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleSubmit();
+          }}
+          className="border border-[var(--ink)] bg-[var(--card)] p-[22px] text-[var(--ink)] shadow-[6px_6px_0_var(--red)]"
+        >
           <label className="mb-3 block">
             <span className="mb-1 block text-[12px] text-[var(--muted)]">
               Collect from (postcode)
@@ -82,8 +108,9 @@ export function QuoteSection() {
               type="text"
               value={from}
               onChange={(e) => handleFromChange(e.target.value)}
+              onBlur={() => from && setFrom(formatUkPostcode(from))}
               placeholder="e.g. E1 6AN"
-              className={`w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] ${
+              className={`w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] ${
                 fromBad ? "bad" : ""
               }`}
             />
@@ -98,8 +125,9 @@ export function QuoteSection() {
               type="text"
               value={to}
               onChange={(e) => handleToChange(e.target.value)}
+              onBlur={() => to && setTo(formatUkPostcode(to))}
               placeholder="e.g. SW1A 1AA"
-              className={`w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] ${
+              className={`w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] transition-colors hover:border-[var(--ink)] ${
                 toBad ? "bad" : ""
               }`}
             />
@@ -114,7 +142,7 @@ export function QuoteSection() {
                 id="qSpeed"
                 value={speed}
                 onChange={(e) => setSpeed(e.target.value as SpeedOption)}
-                className="w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)]"
+                className="w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
               >
                 {SPEED_OPTIONS.map((option) => (
                   <option key={option} value={option}>
@@ -132,7 +160,7 @@ export function QuoteSection() {
                 id="qLoad"
                 value={load}
                 onChange={(e) => setLoad(e.target.value)}
-                className="w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)]"
+                className="w-full rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
               >
                 {LOAD_OPTIONS.map((option) => (
                   <option key={option} value={option}>
@@ -152,7 +180,7 @@ export function QuoteSection() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Size, weight, access instructions, pickup time"
-              className="min-h-[64px] w-full resize-y rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)]"
+              className="min-h-[64px] w-full resize-y rounded-none border border-[#b9bfc2] bg-[var(--card)] p-3 font-[family-name:var(--body)] text-[15px] text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
             />
           </label>
 
@@ -166,8 +194,7 @@ export function QuoteSection() {
 
           <button
             id="qGo"
-            type="button"
-            onClick={handleSubmit}
+            type="submit"
             className="w-full cursor-pointer border-0 bg-[var(--ink)] p-3.5 font-[family-name:var(--body)] text-[15px] font-bold text-[var(--card)] transition-colors hover:bg-[var(--red)] hover:text-white"
           >
             Send on WhatsApp
@@ -176,7 +203,7 @@ export function QuoteSection() {
           <p className="mt-3 mb-0 text-left text-[12px] text-[var(--muted)]">
             Opens WhatsApp with your details filled in.
           </p>
-        </div>
+        </form>
       </div>
     </section>
   );
