@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { LOAD_OPTIONS, SPEED_OPTIONS, type SpeedOption } from "@/lib/data";
 import { fireConfetti } from "@/lib/confetti";
@@ -10,7 +11,6 @@ import {
   isValidUkPostcode,
   POSTCODE_ERROR_MESSAGE,
 } from "@/lib/whatsapp";
-import { CubeIcon } from "./CubeIcon";
 import { useQuoteSpeed } from "./QuoteContext";
 
 export function QuoteSection() {
@@ -90,8 +90,17 @@ export function QuoteSection() {
             </p>
           </div>
           <div className="relative mt-5 flex items-center gap-4 max-[820px]:mt-2">
-            <div data-animate="quote-cube" className="inline-block">
-              <CubeIcon className="w-[130px] text-[#c9cdcc] max-[820px]:w-[88px]" />
+            <div
+              data-animate="quote-cube"
+              className="inline-block border border-[var(--ink)] bg-[#141414] px-5 py-4 shadow-[6px_6px_0_var(--red)]"
+            >
+              <Image
+                src="/logo.png"
+                alt={`${SITE.businessName} emblem`}
+                width={180}
+                height={137}
+                className="h-auto w-[165px] object-contain max-[820px]:w-[130px]"
+              />
             </div>
             <svg
               data-animate="quote-route"

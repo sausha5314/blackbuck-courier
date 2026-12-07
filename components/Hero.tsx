@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { HERO_CHIPS, SPEED_OPTIONS } from "@/lib/data";
 import { fireConfetti } from "@/lib/confetti";
@@ -10,7 +11,6 @@ import {
   isValidUkPostcode,
   POSTCODE_ERROR_MESSAGE,
 } from "@/lib/whatsapp";
-import { CubeIcon } from "./CubeIcon";
 import { useQuoteSpeed } from "./QuoteContext";
 
 export function Hero() {
@@ -53,6 +53,20 @@ export function Hero() {
 
   return (
     <div className="grid-paper-dark relative overflow-hidden border-b-[3px] border-[var(--red)] pt-14 pb-16 text-[var(--on-dark)] max-[720px]:pt-9 max-[720px]:pb-12">
+      {/* Subtle brand watermark in hero background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-[42%] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] select-none max-[820px]:left-1/2 max-[820px]:opacity-[0.06]"
+      >
+        <Image
+          src="/logo-mark.png"
+          alt=""
+          width={540}
+          height={288}
+          className="h-auto w-[460px] max-w-none object-contain max-[640px]:w-[320px]"
+        />
+      </div>
+
       {/* Subtle architectural route & parcel schematic in background */}
       <svg
         data-hero-schematic
@@ -160,7 +174,15 @@ export function Hero() {
               </span>
               <h3 className="mt-0.5 text-[26px]">Get your courier quote</h3>
             </div>
-            <CubeIcon className="h-8 w-8 shrink-0 text-[var(--red)]" />
+            <span className="flex shrink-0 items-center justify-center border border-black/15 bg-[#141414] px-2 py-1.5">
+              <Image
+                src="/logo-mark.png"
+                alt=""
+                width={48}
+                height={26}
+                className="h-6 w-auto object-contain"
+              />
+            </span>
           </div>
 
           <div
