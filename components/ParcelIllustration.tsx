@@ -41,34 +41,34 @@ export function ParcelIllustration() {
         </g>
 
         {/* Courier van / truck animated on scroll */}
-        <g transform="translate(470, 20)">
+        <g transform="translate(445, 10)">
           <g data-truck>
             {/* Speed lines trailing behind */}
-            <g data-speed-lines opacity="0.75">
+            <g data-speed-lines opacity="0.8">
               <line
-                x1="-34"
-                y1="34"
-                x2="-8"
-                y2="34"
+                x1="-44"
+                y1="32"
+                x2="-12"
+                y2="32"
                 stroke="var(--red)"
                 strokeWidth="2.5"
                 strokeLinecap="square"
               />
               <line
-                x1="-46"
+                x1="-58"
                 y1="44"
-                x2="-10"
+                x2="-14"
                 y2="44"
-                stroke="var(--ink)"
-                strokeOpacity="0.35"
+                stroke="var(--muted)"
+                strokeOpacity="0.45"
                 strokeWidth="2"
                 strokeLinecap="square"
               />
               <line
-                x1="-26"
-                y1="54"
-                x2="-8"
-                y2="54"
+                x1="-34"
+                y1="56"
+                x2="-10"
+                y2="56"
                 stroke="var(--red)"
                 strokeWidth="2"
                 strokeLinecap="square"
@@ -77,38 +77,84 @@ export function ParcelIllustration() {
 
             <g data-truck-body>
               {/* Cargo box */}
-              <rect x="0" y="14" width="108" height="54" fill="var(--dark)" />
-              <rect x="0" y="14" width="108" height="4" fill="var(--red)" />
+              <rect
+                x="0"
+                y="12"
+                width="130"
+                height="62"
+                rx="2"
+                fill="var(--dark)"
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth="1.5"
+              />
+              {/* Red roof & lower livery stripe */}
+              <rect x="0" y="12" width="130" height="5" fill="var(--red)" />
+              <rect x="0" y="64" width="130" height="3" fill="var(--red)" />
+              {/* Subtle panel seams */}
+              <line
+                x1="44"
+                y1="17"
+                x2="44"
+                y2="64"
+                stroke="rgba(255,255,255,0.08)"
+                strokeWidth="1"
+              />
+              <line
+                x1="88"
+                y1="17"
+                x2="88"
+                y2="64"
+                stroke="rgba(255,255,255,0.08)"
+                strokeWidth="1"
+              />
               {/* Isometric mark on van side */}
-              <path d="M26 28 38 35v13L26 55 14 48V35z" fill="var(--red)" />
-              <path d="M26 28 38 35 26 42 14 35z" fill="#fff" opacity=".28" />
+              <path d="M30 28 44 36v15L30 59 16 51V36z" fill="var(--red)" />
+              <path d="M30 28 44 36 30 44 16 36z" fill="#fff" opacity=".28" />
+              <path d="M30 44v15" stroke="#000" strokeOpacity=".25" strokeWidth="1.5" />
 
-              {/* Cab */}
-              <path d="M110 28h28l18 18v22h-46V28z" fill="var(--dark2)" />
-              {/* Cab window */}
-              <path d="M116 33h19l12 12h-31V33z" fill="#d6d8d6" />
-              {/* Headlight & bumper accent */}
-              <rect x="150" y="54" width="6" height="6" fill="var(--red)" />
-              <rect x="0" y="66" width="156" height="4" fill="var(--dark)" />
+              {/* Aerodynamic Cab */}
+              <path
+                d="M132 24h28c6 0 11 3 14 8l12 18c2 3 3 6 3 10v14h-57V24z"
+                fill="var(--dark2)"
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth="1.5"
+              />
+              {/* Cab windshield */}
+              <path
+                d="M140 30h20l13 18h-33V30z"
+                fill="#d6d8d6"
+              />
+              {/* Door handle & side mirror */}
+              <rect x="142" y="54" width="7" height="2.5" fill="#9ca3af" />
+              <rect x="168" y="34" width="4" height="10" rx="1" fill="var(--dark)" stroke="rgba(255,255,255,0.3)" strokeWidth="1" />
+              {/* Headlight & bumper */}
+              <rect x="182" y="57" width="7" height="6" rx="1" fill="var(--red)" />
+              <rect x="-2" y="72" width="192" height="5" rx="1" fill="#2c3034" />
+
+              {/* Wheel arches */}
+              <path d="M22 77a16 16 0 0 1 32 0" fill="#141414" />
+              <path d="M144 77a16 16 0 0 1 32 0" fill="#141414" />
             </g>
 
             {/* Rear wheel */}
-            <g transform="translate(32, 74)">
+            <g transform="translate(38, 78)">
               <g data-wheel-spoke>
-                <circle cx="0" cy="0" r="11" fill="var(--dark)" />
-                <circle cx="0" cy="0" r="5" fill="#d6d8d6" />
-                <line x1="-8" y1="0" x2="8" y2="0" stroke="var(--dark2)" strokeWidth="1.5" />
-                <line x1="0" y1="-8" x2="0" y2="8" stroke="var(--dark2)" strokeWidth="1.5" />
+                <circle cx="0" cy="0" r="13" fill="#141414" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" />
+                <circle cx="0" cy="0" r="6.5" fill="#d6d8d6" />
+                <circle cx="0" cy="0" r="2.2" fill="var(--red)" />
+                <line x1="-10" y1="0" x2="10" y2="0" stroke="var(--dark2)" strokeWidth="1.8" />
+                <line x1="0" y1="-10" x2="0" y2="10" stroke="var(--dark2)" strokeWidth="1.8" />
               </g>
             </g>
 
             {/* Front wheel */}
-            <g transform="translate(128, 74)">
+            <g transform="translate(160, 78)">
               <g data-wheel-spoke>
-                <circle cx="0" cy="0" r="11" fill="var(--dark)" />
-                <circle cx="0" cy="0" r="5" fill="#d6d8d6" />
-                <line x1="-8" y1="0" x2="8" y2="0" stroke="var(--dark2)" strokeWidth="1.5" />
-                <line x1="0" y1="-8" x2="0" y2="8" stroke="var(--dark2)" strokeWidth="1.5" />
+                <circle cx="0" cy="0" r="13" fill="#141414" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" />
+                <circle cx="0" cy="0" r="6.5" fill="#d6d8d6" />
+                <circle cx="0" cy="0" r="2.2" fill="var(--red)" />
+                <line x1="-10" y1="0" x2="10" y2="0" stroke="var(--dark2)" strokeWidth="1.8" />
+                <line x1="0" y1="-10" x2="0" y2="10" stroke="var(--dark2)" strokeWidth="1.8" />
               </g>
             </g>
           </g>

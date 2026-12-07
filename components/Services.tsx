@@ -5,7 +5,7 @@ import { ServiceIcon } from "./ServiceIcons";
 const ICON_COLOR_CLASS: Record<ServiceIconColor, string> = {
   red: "text-[var(--red)]",
   light: "text-[#e8e8e6]",
-  slate: "text-[#3a3d40]",
+  slate: "text-[var(--muted)]",
 };
 
 export function Services() {

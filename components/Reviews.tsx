@@ -55,6 +55,7 @@ export function Reviews() {
 
       {/* Staggered chamfered card carousel */}
       <div
+        data-animate="reviews-fan"
         className="relative mx-auto flex h-[390px] w-full max-w-[1400px] items-center justify-center px-4 select-none max-[640px]:h-[360px]"
         role="region"
         aria-label="Customer testimonials"

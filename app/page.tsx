@@ -8,6 +8,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { QuoteProvider } from "@/components/QuoteContext";
 import { QuoteSection } from "@/components/QuoteSection";
 import { Reviews } from "@/components/Reviews";
+import { ScrollRoadPath } from "@/components/ScrollRoadPath";
 import { Services } from "@/components/Services";
 import { StatsBand } from "@/components/StatsBand";
 import { TopStrip } from "@/components/TopStrip";
@@ -21,7 +22,8 @@ export default function HomePage() {
       <TopStrip />
       <Header />
       <QuoteProvider>
-        <main id="top">
+        <main id="top" className="relative">
+          <ScrollRoadPath />
           <Hero />
           <StatsBand />
           <TrustBand />

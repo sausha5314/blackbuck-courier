@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/lib/data";
+import { fireConfetti } from "@/lib/confetti";
 import { SITE } from "@/lib/site";
 import { CubeIcon } from "./CubeIcon";
 
@@ -132,7 +133,10 @@ export function Header() {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => {
+                    setMenuOpen(false);
+                    fireConfetti(e.currentTarget);
+                  }}
                   className="rounded-[2px] bg-white px-4 py-[9px] font-semibold text-[var(--dark)] no-underline transition-colors hover:bg-[var(--red)] hover:text-white max-[720px]:mt-[14px] max-[720px]:text-center"
                 >
                   {item.label}

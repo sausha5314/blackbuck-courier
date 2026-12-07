@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { LOAD_OPTIONS, SPEED_OPTIONS, type SpeedOption } from "@/lib/data";
+import { fireConfetti } from "@/lib/confetti";
 import { SITE } from "@/lib/site";
 import {
   buildWhatsAppUrl,
@@ -35,7 +36,7 @@ export function QuoteSection() {
     setError("");
   }
 
-  function handleSubmit() {
+  function handleSubmit(originEl?: HTMLElement | null) {
     const okFrom = isValidUkPostcode(from);
     const okTo = isValidUkPostcode(to);
     setFromBad(!okFrom);
@@ -47,6 +48,7 @@ export function QuoteSection() {
     }
 
     setError("");
+    fireConfetti(originEl);
     const url = buildWhatsAppUrl(from, to, speed, load, notes);
     window.open(url, "_blank", "noopener");
   }
@@ -65,7 +67,7 @@ export function QuoteSection() {
     <section id="quote" className="grid-paper py-[72px]">
       <div className="mx-auto grid max-w-[1120px] grid-cols-2 items-center gap-14 px-6 max-[820px]:grid-cols-1">
         <div>
-          <div className="m-0">
+          <div data-animate="quote-copy" className="m-0">
             <h2 className="text-[clamp(34px,5vw,52px)]">
               Get an instant quote
             </h2>
@@ -86,16 +88,39 @@ export function QuoteSection() {
               </button>
             </p>
           </div>
-          <div data-animate="quote-cube" className="inline-block">
-            <CubeIcon className="mt-5 w-[130px] text-[#c9cdcc]" />
+          <div className="relative mt-5 flex items-center gap-4">
+            <div data-animate="quote-cube" className="inline-block">
+              <CubeIcon className="w-[130px] text-[#c9cdcc]" />
+            </div>
+            <svg
+              data-animate="quote-route"
+              viewBox="0 0 180 40"
+              fill="none"
+              aria-hidden="true"
+              className="h-10 w-[180px] origin-left max-[820px]:hidden"
+            >
+              <path
+                d="M0 20 H164"
+                stroke="var(--red)"
+                strokeWidth="2"
+                strokeDasharray="6 6"
+              />
+              <path
+                d="m158 14 8 6-8 6"
+                stroke="var(--red)"
+                strokeWidth="2"
+                strokeLinecap="square"
+              />
+            </svg>
           </div>
         </div>
 
         <form
+          data-animate="quote-card"
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            handleSubmit();
+            handleSubmit(e.currentTarget.querySelector("#qGo"));
           }}
           className="border border-[var(--ink)] bg-[var(--card)] p-[22px] text-[var(--ink)] shadow-[6px_6px_0_var(--red)]"
         >

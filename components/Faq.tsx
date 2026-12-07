@@ -37,7 +37,11 @@ export function Faq() {
             const isOpen = Boolean(openItems[index]);
             const panelId = `faq-panel-${index}`;
             return (
-              <div key={faq.question} className="faq-item">
+              <div
+                key={faq.question}
+                data-animate="faq"
+                className="faq-item"
+              >
                 <button
                   type="button"
                   aria-expanded={isOpen}

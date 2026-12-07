@@ -81,6 +81,14 @@
   background-size: 28px 28px;
 }
 
+.grid-paper-dark {
+  background-color: #141414;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 input.bad {
   border-color: var(--red);
   box-shadow: 0 0 0 1px var(--red);
