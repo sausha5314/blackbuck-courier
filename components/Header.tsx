@@ -13,6 +13,18 @@ export function Header() {
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem("blackbuck-theme");
+      if (saved === "dark") {
+        setIsDark(true);
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    } catch {
+      // localStorage unavailable
+    }
+  }, []);
+
+  useEffect(() => {
     if (typeof IntersectionObserver === "undefined") {
       return;
     }
@@ -74,6 +86,11 @@ export function Header() {
       document.documentElement.setAttribute("data-theme", "dark");
     } else {
       document.documentElement.removeAttribute("data-theme");
+    }
+    try {
+      localStorage.setItem("blackbuck-theme", nextDark ? "dark" : "light");
+    } catch {
+      // localStorage unavailable
     }
   }
 

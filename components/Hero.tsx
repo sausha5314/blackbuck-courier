@@ -20,6 +20,7 @@ export function Hero() {
   const [fromBad, setFromBad] = useState(false);
   const [toBad, setToBad] = useState(false);
   const [error, setError] = useState("");
+  const routeReady = isValidUkPostcode(from) && isValidUkPostcode(to);
 
   function handleFromChange(value: string) {
     setFrom(value);
@@ -148,7 +149,7 @@ export function Hero() {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            handleSubmit(e.currentTarget.querySelector("#hGo"));
+            handleSubmit(e.currentTarget.querySelector<HTMLElement>("#hGo"));
           }}
           className="hero-rise-2 border border-[var(--ink)] border-t-[4px] border-t-[var(--red)] bg-[var(--card)] p-6 text-[var(--ink)] shadow-[8px_8px_0_var(--red)]"
         >
@@ -229,13 +230,33 @@ export function Hero() {
             />
           </label>
 
-          <p
-            id="hErr"
-            role="alert"
-            className="m-0 mb-2 min-h-[16px] text-[12px] text-[var(--red)]"
-          >
-            {error}
-          </p>
+          {error ? (
+            <p
+              id="hErr"
+              role="alert"
+              className="m-0 mb-2 min-h-[16px] text-[12px] text-[var(--red)]"
+            >
+              {error}
+            </p>
+          ) : routeReady ? (
+            <p
+              id="hErr"
+              className="m-0 mb-2 flex min-h-[16px] items-center gap-1.5 text-[12px] font-medium text-[#1fa855]"
+            >
+              <span
+                className="inline-block h-1.5 w-1.5 rounded-full bg-[#1fa855]"
+                aria-hidden="true"
+              />
+              Route ready: {formatUkPostcode(from)} → {formatUkPostcode(to)} •{" "}
+              {speed} dispatch
+            </p>
+          ) : (
+            <p
+              id="hErr"
+              role="alert"
+              className="m-0 mb-2 min-h-[16px] text-[12px] text-[var(--red)]"
+            />
+          )}
 
           <button
             id="hGo"

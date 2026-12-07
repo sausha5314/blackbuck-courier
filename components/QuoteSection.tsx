@@ -23,6 +23,7 @@ export function QuoteSection() {
   const [toBad, setToBad] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const routeReady = isValidUkPostcode(from) && isValidUkPostcode(to);
 
   function handleFromChange(value: string) {
     setFrom(value);
@@ -120,7 +121,7 @@ export function QuoteSection() {
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            handleSubmit(e.currentTarget.querySelector("#qGo"));
+            handleSubmit(e.currentTarget.querySelector<HTMLElement>("#qGo"));
           }}
           className="border border-[var(--ink)] bg-[var(--card)] p-[22px] text-[var(--ink)] shadow-[6px_6px_0_var(--red)]"
         >
@@ -209,13 +210,33 @@ export function QuoteSection() {
             />
           </label>
 
-          <p
-            id="qErr"
-            role="alert"
-            className="m-0 mb-2 min-h-[16px] text-[12px] text-[var(--red)]"
-          >
-            {error}
-          </p>
+          {error ? (
+            <p
+              id="qErr"
+              role="alert"
+              className="m-0 mb-2 min-h-[16px] text-[12px] text-[var(--red)]"
+            >
+              {error}
+            </p>
+          ) : routeReady ? (
+            <p
+              id="qErr"
+              className="m-0 mb-2 flex min-h-[16px] items-center gap-1.5 text-[12px] font-medium text-[#1fa855]"
+            >
+              <span
+                className="inline-block h-1.5 w-1.5 rounded-full bg-[#1fa855]"
+                aria-hidden="true"
+              />
+              Route ready: {formatUkPostcode(from)} → {formatUkPostcode(to)} •{" "}
+              {speed} dispatch
+            </p>
+          ) : (
+            <p
+              id="qErr"
+              role="alert"
+              className="m-0 mb-2 min-h-[16px] text-[12px] text-[var(--red)]"
+            />
+          )}
 
           <button
             id="qGo"
