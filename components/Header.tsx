@@ -1,10 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/lib/data";
 import { fireConfetti } from "@/lib/confetti";
 import { SITE } from "@/lib/site";
-import { CubeIcon } from "./CubeIcon";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -101,10 +101,17 @@ export function Header() {
     >
       <div className="mx-auto flex h-[60px] max-w-[1120px] items-center justify-between px-6">
         <a
-          className="flex items-center gap-2.5 font-[family-name:var(--head)] text-[24px] font-extrabold no-underline"
+          className="flex items-center gap-2.5 font-[family-name:var(--head)] text-[24px] font-extrabold no-underline max-[400px]:gap-2 max-[400px]:text-[20px]"
           href="#top"
         >
-          <CubeIcon className="h-[30px] w-[30px] text-[var(--red)]" />
+          <Image
+            src="/logo-mark.png"
+            alt={`${SITE.businessName} logo`}
+            width={75}
+            height={40}
+            priority
+            className="h-10 w-auto shrink-0 object-contain max-[400px]:h-8"
+          />
           {SITE.businessName}
         </a>
 
