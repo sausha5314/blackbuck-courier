@@ -5,8 +5,8 @@ import { SITE } from "@/lib/site";
 
 export function CtaBand() {
   return (
-    <div className="bg-[var(--red)] py-12 text-white">
-      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-5 px-6">
+    <div className="bg-[var(--red)] py-12 text-white max-[720px]:py-9">
+      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-5 px-6 max-[640px]:px-4">
         <div data-animate="cta-content">
           <h2 className="text-[clamp(32px,5vw,48px)]">
             Got something to move today?

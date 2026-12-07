@@ -52,7 +52,7 @@ export function Hero() {
   }
 
   return (
-    <div className="grid-paper-dark relative overflow-hidden border-b-[3px] border-[var(--red)] pt-14 pb-16 text-[var(--on-dark)]">
+    <div className="grid-paper-dark relative overflow-hidden border-b-[3px] border-[var(--red)] pt-14 pb-16 text-[var(--on-dark)] max-[720px]:pt-9 max-[720px]:pb-12">
       {/* Subtle architectural route & parcel schematic in background */}
       <svg
         data-hero-schematic
@@ -102,7 +102,7 @@ export function Hero() {
         </g>
       </svg>
 
-      <div className="relative mx-auto grid max-w-[1120px] grid-cols-[1.15fr_0.85fr] items-center gap-12 px-6 max-[820px]:grid-cols-1">
+      <div className="relative mx-auto grid max-w-[1120px] grid-cols-[1.15fr_0.85fr] items-center gap-12 px-6 max-[820px]:grid-cols-1 max-[820px]:gap-8 max-[640px]:px-4">
         <div>
           <div className="hero-rise-1 mb-5 inline-flex items-center gap-2.5 border border-white/15 bg-[#1d1f22] px-3 py-1.5 text-[12px] font-semibold tracking-[0.8px] text-[#d6d8d6] uppercase">
             <span
@@ -151,7 +151,7 @@ export function Hero() {
             e.preventDefault();
             handleSubmit(e.currentTarget.querySelector<HTMLElement>("#hGo"));
           }}
-          className="hero-rise-2 border border-[var(--ink)] border-t-[4px] border-t-[var(--red)] bg-[var(--card)] p-6 text-[var(--ink)] shadow-[8px_8px_0_var(--red)]"
+          className="hero-rise-2 border border-[var(--ink)] border-t-[4px] border-t-[var(--red)] bg-[var(--card)] p-6 text-[var(--ink)] shadow-[8px_8px_0_var(--red)] max-[640px]:p-4 max-[640px]:shadow-[5px_5px_0_var(--red)]"
         >
           <div className="mb-3.5 flex items-center justify-between gap-3">
             <div>

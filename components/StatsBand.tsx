@@ -3,8 +3,8 @@ import { CubeIcon } from "./CubeIcon";
 
 export function StatsBand() {
   return (
-    <div className="grid-paper pt-14 pb-16">
-      <div className="mx-auto max-w-[1120px] px-6">
+    <div className="grid-paper pt-14 pb-16 max-[720px]:pt-10 max-[720px]:pb-12">
+      <div className="mx-auto max-w-[1120px] px-6 max-[640px]:px-4">
         <h2 className="text-[clamp(28px,4vw,40px)] text-[var(--muted)]">
           Flexibility, reliability and scale
           <br />

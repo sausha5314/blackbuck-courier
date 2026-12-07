@@ -4,8 +4,8 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[var(--dark)] py-[30px] text-[13px] text-[#cfd2d3]">
-      <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-5 px-6">
+    <footer className="bg-[var(--dark)] py-[30px] text-[13px] text-[#cfd2d3] max-[720px]:pb-24">
+      <div className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-5 px-6 max-[640px]:px-4">
         <div>
           <b className="text-white">{SITE.legalName}</b>
           <br />

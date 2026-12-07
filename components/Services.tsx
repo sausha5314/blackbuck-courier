@@ -10,8 +10,8 @@ const ICON_COLOR_CLASS: Record<ServiceIconColor, string> = {
 
 export function Services() {
   return (
-    <section id="services" className="grid-paper py-[72px]">
-      <div className="mx-auto max-w-[1120px] px-6">
+    <section id="services" className="grid-paper py-[72px] max-[720px]:py-12">
+      <div className="mx-auto max-w-[1120px] px-6 max-[640px]:px-4">
         <div>
           <h2 className="text-[clamp(34px,5vw,52px)]">
             Courier and freight services

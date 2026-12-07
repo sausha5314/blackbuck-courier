@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { REVIEWS } from "@/lib/data";
 
 const CHAMFER_CLIP =
@@ -23,6 +23,7 @@ function getCircularOffset(index: number, active: number, total: number): number
 
 export function Reviews() {
   const [active, setActive] = useState(0);
+  const touchStartX = useRef<number | null>(null);
   const total = REVIEWS.length;
 
   function prev() {
@@ -34,8 +35,11 @@ export function Reviews() {
   }
 
   return (
-    <section id="reviews" className="grid-paper overflow-hidden py-[72px]">
-      <div className="mx-auto max-w-[1120px] px-6">
+    <section
+      id="reviews"
+      className="grid-paper overflow-hidden py-[72px] max-[720px]:py-12"
+    >
+      <div className="mx-auto max-w-[1120px] px-6 max-[640px]:px-4">
         <div>
           <h2 className="text-[clamp(34px,5vw,52px)]">
             Trusted by London businesses
@@ -56,9 +60,20 @@ export function Reviews() {
       {/* Staggered chamfered card carousel */}
       <div
         data-animate="reviews-fan"
-        className="relative mx-auto flex h-[390px] w-full max-w-[1400px] items-center justify-center px-4 select-none max-[640px]:h-[360px]"
+        className="relative mx-auto flex h-[390px] w-full max-w-[1400px] items-center justify-center overflow-hidden px-4 select-none [--rev-step:235px] max-[640px]:h-[340px] max-[640px]:[--rev-step:180px] max-[400px]:[--rev-step:155px]"
         role="region"
         aria-label="Customer testimonials"
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+          const delta = endX - touchStartX.current;
+          touchStartX.current = null;
+          if (delta > 40) prev();
+          if (delta < -40) next();
+        }}
         onKeyDown={(e) => {
           if (e.key === "ArrowLeft") prev();
           if (e.key === "ArrowRight") next();
@@ -69,9 +84,7 @@ export function Reviews() {
           const isCenter = offset === 0;
           const isVisible = Math.abs(offset) <= 2;
 
-          // Staggered horizontal position, vertical drop, and alternating tilt
-          const translateX = offset * 235;
-          const translateY = isCenter ? -22 : Math.abs(offset) === 1 ? 16 : 6;
+          const translateY = isCenter ? -18 : Math.abs(offset) === 1 ? 14 : 6;
           const rotateDeg =
             offset === 0
               ? 0
@@ -93,13 +106,11 @@ export function Reviews() {
               aria-current={isCenter ? "true" : undefined}
               tabIndex={isVisible ? 0 : -1}
               style={{
-                transform: `translateX(${translateX}px) translateY(${translateY}px) rotate(${rotateDeg}deg)`,
+                transform: `translateX(calc(var(--rev-step) * ${offset})) translateY(${translateY}px) rotate(${rotateDeg}deg)`,
                 zIndex,
               }}
-              className={`absolute w-[290px] cursor-pointer border-0 bg-transparent p-0 text-left transition-all duration-300 ease-out max-[640px]:w-[265px] ${
-                isVisible
-                  ? "opacity-100"
-                  : "pointer-events-none opacity-0"
+              className={`absolute w-[290px] cursor-pointer border-0 bg-transparent p-0 text-left transition-all duration-300 ease-out max-[640px]:w-[250px] max-[400px]:w-[232px] ${
+                isVisible ? "opacity-100" : "pointer-events-none opacity-0"
               }`}
             >
               {/* Outer chamfered border wrapper */}
@@ -114,7 +125,7 @@ export function Reviews() {
                 {/* Inner chamfered card */}
                 <article
                   style={{ clipPath: CHAMFER_CLIP }}
-                  className={`flex min-h-[295px] flex-col justify-between p-6 transition-colors duration-300 ${
+                  className={`flex min-h-[295px] flex-col justify-between p-6 transition-colors duration-300 max-[640px]:min-h-[265px] max-[640px]:p-5 ${
                     isCenter
                       ? "bg-[var(--red)] text-white"
                       : "bg-[var(--card)] text-[var(--ink)] hover:bg-[#ffffff]"
@@ -143,7 +154,7 @@ export function Reviews() {
                     </div>
 
                     <p
-                      className={`m-0 text-[16px] leading-[1.45] font-medium ${
+                      className={`m-0 text-[16px] leading-[1.45] font-medium max-[640px]:text-[15px] ${
                         isCenter ? "text-white" : "text-[var(--ink)]"
                       }`}
                     >

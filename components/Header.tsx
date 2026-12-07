@@ -125,10 +125,35 @@ export function Header() {
             type="button"
             aria-expanded={menuOpen}
             aria-controls="menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="hidden cursor-pointer border border-[#5a5e61] bg-transparent px-3 py-2 font-[family-name:var(--body)] text-[14px] font-semibold text-white transition-colors hover:border-white max-[720px]:block"
+            className="hidden h-9 w-9 cursor-pointer items-center justify-center border border-[#5a5e61] bg-transparent text-white transition-colors hover:border-white max-[720px]:flex"
           >
-            {menuOpen ? "Close" : "Menu"}
+            {menuOpen ? (
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="square"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            )}
           </button>
         </div>
 

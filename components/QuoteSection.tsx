@@ -65,8 +65,8 @@ export function QuoteSection() {
   }
 
   return (
-    <section id="quote" className="grid-paper py-[72px]">
-      <div className="mx-auto grid max-w-[1120px] grid-cols-2 items-center gap-14 px-6 max-[820px]:grid-cols-1">
+    <section id="quote" className="grid-paper py-[72px] max-[720px]:py-12">
+      <div className="mx-auto grid max-w-[1120px] grid-cols-2 items-center gap-14 px-6 max-[820px]:grid-cols-1 max-[820px]:gap-8 max-[640px]:px-4">
         <div>
           <div data-animate="quote-copy" className="m-0">
             <h2 className="text-[clamp(34px,5vw,52px)]">
@@ -89,9 +89,9 @@ export function QuoteSection() {
               </button>
             </p>
           </div>
-          <div className="relative mt-5 flex items-center gap-4">
+          <div className="relative mt-5 flex items-center gap-4 max-[820px]:mt-2">
             <div data-animate="quote-cube" className="inline-block">
-              <CubeIcon className="w-[130px] text-[#c9cdcc]" />
+              <CubeIcon className="w-[130px] text-[#c9cdcc] max-[820px]:w-[88px]" />
             </div>
             <svg
               data-animate="quote-route"
@@ -123,7 +123,7 @@ export function QuoteSection() {
             e.preventDefault();
             handleSubmit(e.currentTarget.querySelector<HTMLElement>("#qGo"));
           }}
-          className="border border-[var(--ink)] bg-[var(--card)] p-[22px] text-[var(--ink)] shadow-[6px_6px_0_var(--red)]"
+          className="border border-[var(--ink)] bg-[var(--card)] p-[22px] text-[var(--ink)] shadow-[6px_6px_0_var(--red)] max-[640px]:p-4 max-[640px]:shadow-[5px_5px_0_var(--red)]"
         >
           <label className="mb-3 block">
             <span className="mb-1 block text-[12px] text-[var(--muted)]">
@@ -159,7 +159,7 @@ export function QuoteSection() {
             />
           </label>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 max-[480px]:grid-cols-1">
             <label className="mb-3 block">
               <span className="mb-1 block text-[12px] text-[var(--muted)]">
                 Speed

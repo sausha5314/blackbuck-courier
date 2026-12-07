@@ -24,9 +24,9 @@ export function Faq() {
   return (
     <section
       id="faq"
-      className="bg-[linear-gradient(180deg,#1f2124,#141517)] py-[72px] text-[var(--on-dark)]"
+      className="bg-[linear-gradient(180deg,#1f2124,#141517)] py-[72px] text-[var(--on-dark)] max-[720px]:py-12"
     >
-      <div className="mx-auto max-w-[1120px] px-6">
+      <div className="mx-auto max-w-[1120px] px-6 max-[640px]:px-4">
         <div>
           <h2 className="text-[clamp(34px,5vw,52px)]">Common questions</h2>
           <hr className="my-3.5 h-[3px] w-14 border-0 bg-[var(--red)]" />
@@ -47,7 +47,7 @@ export function Faq() {
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => toggleItem(index)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent py-[18px] text-left font-[family-name:var(--body)] text-[20px] font-bold transition-colors ${
+                  className={`flex w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent py-[18px] text-left font-[family-name:var(--body)] text-[20px] font-bold transition-colors max-[640px]:text-[17px] ${
                     isOpen ? "text-[#ff3a33]" : "text-[var(--on-dark)] hover:text-[#ff8a85]"
                   }`}
                 >
