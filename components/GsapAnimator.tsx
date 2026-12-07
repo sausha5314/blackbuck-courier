@@ -16,29 +16,31 @@ export function GsapAnimator() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      const animateGroup = (selector: string, stagger = 0.08) => {
+      const animateGroupScrub = (selector: string) => {
         const elements = gsap.utils.toArray<HTMLElement>(selector);
-        if (elements.length === 0) return;
-
-        gsap.from(elements, {
-          opacity: 0,
-          y: 18,
-          duration: 0.55,
-          ease: "power2.out",
-          stagger,
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: elements[0],
-            start: "top 86%",
-            once: true,
-          },
+        elements.forEach((el) => {
+          gsap.fromTo(
+            el,
+            { opacity: 0.35, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 95%",
+                end: "top 68%",
+                scrub: 0.75,
+              },
+            },
+          );
         });
       };
 
-      animateGroup('[data-animate="stat"]', 0.07);
-      animateGroup('[data-animate="service"]', 0.07);
-      animateGroup('[data-animate="step"]', 0.1);
-      animateGroup('[data-animate="review"]', 0.06);
+      animateGroupScrub('[data-animate="stat"]');
+      animateGroupScrub('[data-animate="service"]');
+      animateGroupScrub('[data-animate="step"]');
+      animateGroupScrub('[data-animate="review"]');
 
       // Hero scroll-driven route & moving isometric parcel
       const heroSchematic = document.querySelector<SVGSVGElement>(
