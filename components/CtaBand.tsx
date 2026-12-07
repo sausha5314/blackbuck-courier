@@ -1,0 +1,34 @@
+import { SITE } from "@/lib/site";
+
+export function CtaBand() {
+  return (
+    <div className="bg-[var(--red)] py-12 text-white">
+      <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-5 px-6">
+        <div>
+          <h2 className="text-[clamp(32px,5vw,48px)]">
+            Got something to move today?
+          </h2>
+          <p className="mt-2 mb-0 text-[16px] text-white/90">
+            Call or message us now. We’ll have a driver on the way.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2.5">
+          <a
+            className="bg-[var(--dark)] px-5 py-[13px] font-bold text-white no-underline transition-colors hover:bg-black"
+            href={SITE.phoneHref}
+          >
+            Call
+          </a>
+          <a
+            className="border-2 border-white px-5 py-[13px] font-bold text-white no-underline transition-colors hover:bg-white hover:text-[var(--red)]"
+            href={SITE.whatsappHref}
+            target="_blank"
+            rel="noopener"
+          >
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

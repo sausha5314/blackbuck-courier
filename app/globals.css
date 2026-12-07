@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f5f5f2;
+  --grid: #e3e3de;
+  --ink: #181818;
+  --muted: #737373;
+  --red: #e60012;
+  --dark: #141414;
+  --dark2: #222222;
+  --on-dark: #f4f4f2;
+  --card: #ffffff;
+  --border: #d4d4d4;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+:root[data-theme="dark"] {
+  --paper: #141414;
+  --grid: #202327;
+  --ink: #eceeed;
+  --muted: #a3abb0;
+  --card: #1d2023;
+  --border: #3a3d40;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-head: var(--head);
+  --font-body: var(--body);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px));
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--head);
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
+  }
+}
+
+.grid-paper {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+input.bad {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.faq-item {
+  border-bottom: 1px solid #3a3d40;
+}
+
+.faq-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 0;
+  font: 700 20px var(--body);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: "+";
+  color: var(--red);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.faq-item[open] .faq-summary {
+  color: #ff3a33;
+}
+
+.faq-item[open] .faq-summary::after {
+  content: "–";
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise-1 {
+  animation: rise 0.7s ease-out both;
+}
+
+.hero-rise-2 {
+  animation: rise 0.7s 0.15s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
